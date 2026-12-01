@@ -895,7 +895,7 @@
         <div>
           <div class="lt-fb-badge">&#9733; LiveTogather Closed Testing</div>
           <h3 class="lt-fb-title">Testers Rating &amp; Live Feedback</h3>
-          <p class="lt-fb-sub">Share your testing experience, star rating, or bug report for LiveTogather. All reviews sync live to Cloud Firestore.</p>
+          <p class="lt-fb-sub">Share your testing experience, star ratings, and feedback for LiveTogether. Agar aapko app mein koi bhi kami (bug), improvement, ya naya feature add karwana ho, toh yahan likhein. All reviews sync live securely.</p>
         </div>
         <div class="lt-fb-summary">
           <div class="lt-fb-avg" id="ltFbAvg">--</div>
@@ -925,7 +925,7 @@
         </div>
         <div>
           <label class="lt-fb-label" for="ltTesterComment">Feedback / Bug Report</label>
-          <textarea class="lt-fb-textarea" id="ltTesterComment" maxlength="1000" placeholder="Write your feedback, UI suggestions, or any bug you noticed during testing..." required></textarea>
+          <textarea class="lt-fb-textarea" id="ltTesterComment" maxlength="1000" placeholder="Describe any bugs, improvements, or new features you would like to see in LiveTogether..." required></textarea>
         </div>
         <div class="lt-fb-actions">
           <button type="submit" class="lt-fb-submit" id="ltFbSubmitBtn">Submit Feedback</button>
@@ -938,7 +938,7 @@
         <span>Live Tester Reviews</span>
       </div>
       <div class="lt-fb-grid" id="ltFbList">
-        <div class="lt-fb-card"><div class="lt-fb-comment">Connecting to Cloud Firestore...</div></div>
+        <div class="lt-fb-card"><div class="lt-fb-comment">Loading live reviews...</div></div>
       </div>
 
       <script type="module">
@@ -1049,7 +1049,7 @@
 
           submitBtn.disabled = true;
           statusEl.className = "lt-fb-status";
-          statusEl.textContent = "Submitting to Cloud Firestore...";
+          statusEl.textContent = "Submitting your feedback...";
 
           try {
             await addDoc(feedbacksRef, {
