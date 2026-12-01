@@ -650,6 +650,430 @@
       </div>
     </section>
 
+    <!-- Testers Rating & Live Feedback Section -->
+    <section id="feedback" class="lt-feedback-section">
+      <style>
+        .lt-feedback-section {
+          margin: 48px 0;
+          padding: 32px;
+          background: var(--card-bg);
+          border: 1px solid var(--card-border);
+          border-radius: 22px;
+          box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+          position: relative;
+          overflow: hidden;
+        }
+        .lt-feedback-section::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle at top right, rgba(236, 72, 153, 0.14), transparent 45%),
+                      radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.14), transparent 45%);
+          pointer-events: none;
+        }
+        .lt-fb-header {
+          position: relative;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 16px;
+          margin-bottom: 24px;
+        }
+        .lt-fb-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 5px 12px;
+          border-radius: 999px;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.6px;
+          text-transform: uppercase;
+          color: var(--gold);
+          background: rgba(251, 191, 36, 0.12);
+          border: 1px solid rgba(251, 191, 36, 0.35);
+          margin-bottom: 10px;
+        }
+        .lt-fb-title {
+          font-family: 'Outfit', sans-serif;
+          font-size: 28px;
+          font-weight: 800;
+          color: var(--text-main);
+          margin-bottom: 6px;
+        }
+        .lt-fb-sub {
+          color: var(--text-muted);
+          font-size: 14px;
+          max-width: 620px;
+        }
+        .lt-fb-summary {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          background: rgba(5, 7, 13, 0.65);
+          border: 1px solid var(--card-border);
+          padding: 10px 16px;
+          border-radius: 14px;
+        }
+        .lt-fb-avg {
+          font-family: 'Outfit', sans-serif;
+          font-size: 26px;
+          font-weight: 800;
+          color: var(--gold);
+          line-height: 1;
+        }
+        .lt-fb-meta {
+          font-size: 12px;
+          color: var(--text-muted);
+        }
+        .lt-fb-form {
+          position: relative;
+          display: grid;
+          gap: 16px;
+          background: rgba(5, 7, 13, 0.55);
+          border: 1px solid var(--card-border);
+          border-radius: 16px;
+          padding: 22px;
+          margin-bottom: 28px;
+        }
+        .lt-fb-row {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 16px;
+          align-items: center;
+        }
+        .lt-fb-label {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--text-main);
+          margin-bottom: 7px;
+        }
+        .lt-fb-input, .lt-fb-textarea {
+          width: 100%;
+          background: rgba(15, 23, 42, 0.85);
+          border: 1px solid var(--card-border);
+          border-radius: 12px;
+          padding: 12px 14px;
+          color: var(--text-main);
+          font-size: 14px;
+          outline: none;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .lt-fb-input:focus, .lt-fb-textarea:focus {
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        .lt-fb-textarea {
+          min-height: 105px;
+          resize: vertical;
+        }
+        .lt-star-group {
+          display: inline-flex;
+          gap: 6px;
+          background: rgba(15, 23, 42, 0.85);
+          border: 1px solid var(--card-border);
+          padding: 8px 12px;
+          border-radius: 12px;
+        }
+        .lt-star-btn {
+          background: transparent;
+          border: none;
+          cursor: pointer;
+          font-size: 24px;
+          line-height: 1;
+          color: #475569;
+          transition: transform 0.15s, color 0.15s;
+          padding: 2px;
+        }
+        .lt-star-btn:hover, .lt-star-btn.active {
+          color: var(--gold);
+          transform: scale(1.12);
+        }
+        .lt-fb-actions {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .lt-fb-submit {
+          background: linear-gradient(135deg, var(--primary), var(--accent));
+          color: #fff;
+          border: none;
+          border-radius: 12px;
+          padding: 12px 24px;
+          font-size: 14px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+          box-shadow: 0 8px 22px rgba(99, 102, 241, 0.35);
+        }
+        .lt-fb-submit:hover:not(:disabled) {
+          transform: translateY(-1px);
+          box-shadow: 0 12px 26px rgba(236, 72, 153, 0.35);
+        }
+        .lt-fb-submit:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+        .lt-fb-status {
+          font-size: 13px;
+          font-weight: 500;
+        }
+        .lt-fb-status.ok { color: var(--emerald); }
+        .lt-fb-status.err { color: #f87171; }
+        .lt-fb-list-title {
+          font-family: 'Outfit', sans-serif;
+          font-size: 18px;
+          font-weight: 700;
+          color: var(--text-main);
+          margin-bottom: 14px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .lt-fb-live-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: var(--emerald);
+          box-shadow: 0 0 10px var(--emerald);
+        }
+        .lt-fb-grid {
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+          gap: 14px;
+        }
+        .lt-fb-card {
+          background: rgba(5, 7, 13, 0.65);
+          border: 1px solid var(--card-border);
+          border-radius: 14px;
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .lt-fb-card-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 8px;
+        }
+        .lt-fb-author {
+          font-weight: 700;
+          font-size: 14px;
+          color: var(--text-main);
+          word-break: break-word;
+        }
+        .lt-fb-stars {
+          color: var(--gold);
+          font-size: 14px;
+          letter-spacing: 1px;
+          white-space: nowrap;
+        }
+        .lt-fb-comment {
+          color: var(--text-muted);
+          font-size: 13.5px;
+          line-height: 1.55;
+          word-break: break-word;
+        }
+        .lt-fb-date {
+          font-size: 11.5px;
+          color: #64748b;
+          margin-top: auto;
+        }
+        @media (max-width: 680px) {
+          .lt-feedback-section { padding: 20px; }
+          .lt-fb-row { grid-template-columns: 1fr; }
+        }
+      </style>
+
+      <div class="lt-fb-header">
+        <div>
+          <div class="lt-fb-badge">&#9733; LiveTogather Closed Testing</div>
+          <h3 class="lt-fb-title">Testers Rating &amp; Live Feedback</h3>
+          <p class="lt-fb-sub">Share your testing experience, star rating, or bug report for LiveTogather. All reviews sync live to Cloud Firestore.</p>
+        </div>
+        <div class="lt-fb-summary">
+          <div class="lt-fb-avg" id="ltFbAvg">--</div>
+          <div class="lt-fb-meta">
+            <div style="color:var(--gold);font-weight:700;" id="ltFbAvgStars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div id="ltFbCount">Loading reviews...</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="lt-fb-form" id="ltFbForm">
+        <div class="lt-fb-row">
+          <div>
+            <label class="lt-fb-label" for="ltTesterName">Tester Name</label>
+            <input class="lt-fb-input" id="ltTesterName" type="text" maxlength="80" placeholder="Enter your name" required />
+          </div>
+          <div>
+            <label class="lt-fb-label">Your Rating</label>
+            <div class="lt-star-group" id="ltStarGroup" role="radiogroup" aria-label="Rating from 1 to 5 stars">
+              <button type="button" class="lt-star-btn active" data-val="1" aria-label="1 star">&#9733;</button>
+              <button type="button" class="lt-star-btn active" data-val="2" aria-label="2 stars">&#9733;</button>
+              <button type="button" class="lt-star-btn active" data-val="3" aria-label="3 stars">&#9733;</button>
+              <button type="button" class="lt-star-btn active" data-val="4" aria-label="4 stars">&#9733;</button>
+              <button type="button" class="lt-star-btn active" data-val="5" aria-label="5 stars">&#9733;</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="lt-fb-label" for="ltTesterComment">Feedback / Bug Report</label>
+          <textarea class="lt-fb-textarea" id="ltTesterComment" maxlength="1000" placeholder="Write your feedback, UI suggestions, or any bug you noticed during testing..." required></textarea>
+        </div>
+        <div class="lt-fb-actions">
+          <button type="submit" class="lt-fb-submit" id="ltFbSubmitBtn">Submit Feedback</button>
+          <span class="lt-fb-status" id="ltFbStatus"></span>
+        </div>
+      </form>
+
+      <div class="lt-fb-list-title">
+        <span class="lt-fb-live-dot"></span>
+        <span>Live Tester Reviews</span>
+      </div>
+      <div class="lt-fb-grid" id="ltFbList">
+        <div class="lt-fb-card"><div class="lt-fb-comment">Connecting to Cloud Firestore...</div></div>
+      </div>
+
+      <script type="module">
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import {
+          getFirestore,
+          collection,
+          addDoc,
+          query,
+          orderBy,
+          limit,
+          onSnapshot,
+          serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyBbllEIkrtj-QOcr3GHmV5xxDvLn3CUTxY",
+          authDomain: "livetogather-ac204.firebaseapp.com",
+          projectId: "livetogather-ac204",
+          storageBucket: "livetogather-ac204.firebasestorage.app",
+          messagingSenderId: "427307595210",
+          appId: "1:427307595210:web:ae102185f28a6dc48a8b33"
+        };
+
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const feedbacksRef = collection(db, "tester_feedbacks");
+
+        let selectedRating = 5;
+        const starBtns = document.querySelectorAll("#ltStarGroup .lt-star-btn");
+        const renderStarsInput = (val) => {
+          starBtns.forEach((btn) => {
+            btn.classList.toggle("active", Number(btn.dataset.val) <= val);
+          });
+        };
+        starBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            selectedRating = Number(btn.dataset.val);
+            renderStarsInput(selectedRating);
+          });
+        });
+
+        const escapeHtml = (str) => String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+        const formatDate = (ts) => {
+          if (!ts || !ts.toDate) return "Just now";
+          return ts.toDate().toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+          });
+        };
+
+        const listEl = document.getElementById("ltFbList");
+        const avgEl = document.getElementById("ltFbAvg");
+        const countEl = document.getElementById("ltFbCount");
+        const statusEl = document.getElementById("ltFbStatus");
+        const formEl = document.getElementById("ltFbForm");
+        const submitBtn = document.getElementById("ltFbSubmitBtn");
+
+        const q = query(feedbacksRef, orderBy("createdAt", "desc"), limit(50));
+        onSnapshot(q, (snapshot) => {
+          if (snapshot.empty) {
+            avgEl.textContent = "5.0";
+            countEl.textContent = "0 reviews yet";
+            listEl.innerHTML = '<div class="lt-fb-card"><div class="lt-fb-comment">No tester reviews yet. Be the first to submit feedback!</div></div>';
+            return;
+          }
+
+          let total = 0;
+          let html = "";
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            const rating = Math.min(5, Math.max(1, Number(d.rating) || 5));
+            total += rating;
+            const stars = "&#9733;".repeat(rating) + "&#9734;".repeat(5 - rating);
+            html += `
+              <article class="lt-fb-card">
+                <div class="lt-fb-card-top">
+                  <span class="lt-fb-author">${escapeHtml(d.name || "Anonymous Tester")}</span>
+                  <span class="lt-fb-stars" aria-label="${rating} out of 5 stars">${stars}</span>
+                </div>
+                <p class="lt-fb-comment">${escapeHtml(d.comment || "")}</p>
+                <div class="lt-fb-date">${formatDate(d.createdAt)}</div>
+              </article>
+            `;
+          });
+
+          const avg = (total / snapshot.size).toFixed(1);
+          avgEl.textContent = avg;
+          countEl.textContent = `${snapshot.size} ${snapshot.size === 1 ? "review" : "reviews"}`;
+          listEl.innerHTML = html;
+        }, (err) => {
+          countEl.textContent = "Sync paused";
+          listEl.innerHTML = `<div class="lt-fb-card"><div class="lt-fb-comment">Unable to load live reviews (${escapeHtml(err.code || err.message)}).</div></div>`;
+        });
+
+        formEl.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const name = document.getElementById("ltTesterName").value.trim();
+          const comment = document.getElementById("ltTesterComment").value.trim();
+          if (!name || !comment) return;
+
+          submitBtn.disabled = true;
+          statusEl.className = "lt-fb-status";
+          statusEl.textContent = "Submitting to Cloud Firestore...";
+
+          try {
+            await addDoc(feedbacksRef, {
+              name,
+              rating: selectedRating,
+              comment,
+              createdAt: serverTimestamp(),
+              source: "ayadcreation.online"
+            });
+            formEl.reset();
+            selectedRating = 5;
+            renderStarsInput(5);
+            statusEl.className = "lt-fb-status ok";
+            statusEl.textContent = "Thank you! Your feedback is now live.";
+          } catch (err) {
+            statusEl.className = "lt-fb-status err";
+            statusEl.textContent = "Could not submit feedback: " + (err.message || err.code);
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      </script>
+    </section>
+
     <!-- Support & Development Inquiry Card -->
     <section class="contact-card">
       <h3>Have an App Idea or Business Requirement?</h3>
