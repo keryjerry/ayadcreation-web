@@ -941,6 +941,7 @@
         <div class="lt-fb-card"><div class="lt-fb-comment">Loading live reviews...</div></div>
       </div>
 
+      <script src="firebase-env.js" defer></script>
       <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
@@ -954,8 +955,9 @@
           serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
+        const runtimeApiKey = (window.__FIREBASE_ENV__ && window.__FIREBASE_ENV__.apiKey) || "";
         const firebaseConfig = {
-          apiKey: "AIzaSyBbllEIkrtj-QOcr3GHmV5xxDvLn3CUTxY",
+          ...(runtimeApiKey ? { apiKey: runtimeApiKey } : {}),
           authDomain: "livetogather-ac204.firebaseapp.com",
           projectId: "livetogather-ac204",
           storageBucket: "livetogather-ac204.firebasestorage.app",
